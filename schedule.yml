@@ -1,0 +1,24 @@
+name: Send Schedule
+on:
+  schedule:
+    - cron: '0 5 * * *'  # 8:00 MSK = 5:00 UTC
+  workflow_dispatch:
+
+jobs:
+  send-schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: pip install requests icalendar
+      
+      - name: Run script
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python send_schedule.py
